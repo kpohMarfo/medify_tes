@@ -40,23 +40,32 @@
                 var data = results.data
 
                 $.each(data, function(index, item) {
-                    array_temp = [];
                     var harga_jual = item.harga_beli + item.harga_beli * item.laba / 100;
                     harga_jual = Math.round(harga_jual)
                     var kode = item.kode;
 
-                    var html = `<a href="{{url('master-items/view/')}}/` + kode + `" class="btn btn-primary">View</a>`
+                    // Image thumbnail
+                    var fotoHtml = '';
+                    if (item.foto) {
+                        fotoHtml = `<img src="{{ asset('storage/') }}/${item.foto}" alt="Foto" style="max-width: 50px; height: auto;">`;
+                    } else {
+                        fotoHtml = '<span class="text-muted">-</span>';
+                    }
 
-                    $.each(item, function(obj_name, obj_value) {
-                        if (obj_name == 'laba') return false;
-                        array_temp.push(obj_value)
-                    })
-                    array_temp.push(harga_jual)
-                    array_temp.push(item.supplier)
-                    array_temp.push(html)
+                    var viewBtn = `<a href="{{url('master-items/view/')}}/` + kode + `" class="btn btn-primary btn-sm">View</a>`
 
+                    var row = [
+                        item.kode,
+                        item.nama,
+                        item.jenis,
+                        item.harga_beli,
+                        harga_jual,
+                        item.supplier,
+                        fotoHtml,
+                        viewBtn
+                    ];
 
-                    dataTableObj.row.add(array_temp).draw(true);
+                    dataTableObj.row.add(row).draw(true);
                 });
                 $('#loading-filter').hide();
             },
